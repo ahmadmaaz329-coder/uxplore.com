@@ -1,0 +1,2169 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UXPLORE - Learn UI/UX Design for Free</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Nunito:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'aqua-blue': '#00AEC7',
+                        'deep-teal': '#007B82',
+                        'mid-gray': '#A1A1A4',
+                        'soft-gray': '#C7C7C7',
+                        'warm-coral': '#FF6B6B',
+                        'electric-purple': '#8B5CF6',
+                        'neon-green': '#10B981',
+                        'cyber-yellow': '#F59E0B',
+                        'cosmic-blue': '#1E40AF',
+                        'plasma-pink': '#EC4899',
+                        'aurora-green': '#059669',
+                        'solar-orange': '#EA580C'
+                    },
+                    fontFamily: {
+                        'heading': ['Space Grotesk', 'Inter', 'sans-serif'],
+                        'body': ['Nunito', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite alternate',
+                        'rotate-slow': 'rotate 20s linear infinite',
+                        'bounce-slow': 'bounce 3s ease-in-out infinite',
+                        'wiggle': 'wiggle 1s ease-in-out infinite',
+                        'morph': 'morph 8s ease-in-out infinite',
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'text-shimmer': 'text-shimmer 2.5s ease-in-out infinite',
+                        'blob': 'blob 7s infinite',
+                        'tilt': 'tilt 10s infinite linear'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+        }
+        
+        .hero-bg {
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 107, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 174, 199, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #0a0f1c 0%, #1e293b 50%, #0f172a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 60% 30%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 30% 70%, rgba(245, 158, 11, 0.08) 0%, transparent 40%);
+            animation: gradient-x 20s ease infinite;
+            z-index: 1;
+        }
+        
+        .creative-grid {
+            background-image: 
+                linear-gradient(rgba(0, 174, 199, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 174, 199, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: grid-move 30s linear infinite;
+        }
+        
+        @keyframes grid-move {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+        
+        .morphing-blob {
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: blob 7s infinite;
+        }
+        
+        @keyframes blob {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            25% { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+            50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+            75% { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; }
+            100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+        }
+        
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(1px);
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .floating-orb:nth-child(1) { animation-delay: 0s; }
+        .floating-orb:nth-child(2) { animation-delay: 2s; }
+        .floating-orb:nth-child(3) { animation-delay: 4s; }
+        .floating-orb:nth-child(4) { animation-delay: 6s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(90deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+            75% { transform: translateY(-40px) rotate(270deg); }
+        }
+        
+        .text-shimmer {
+            background: linear-gradient(
+                90deg,
+                #ffffff 0%,
+                #00AEC7 20%,
+                #8B5CF6 40%,
+                #FF6B6B 60%,
+                #10B981 80%,
+                #ffffff 100%
+            );
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: text-shimmer 3s linear infinite;
+        }
+        
+        @keyframes text-shimmer {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+        
+        .holographic-card {
+            background: linear-gradient(
+                135deg,
+                rgba(0, 174, 199, 0.1) 0%,
+                rgba(139, 92, 246, 0.1) 25%,
+                rgba(255, 107, 107, 0.1) 50%,
+                rgba(16, 185, 129, 0.1) 75%,
+                rgba(0, 174, 199, 0.1) 100%
+            );
+            background-size: 400% 400%;
+            animation: gradient-x 8s ease infinite;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @keyframes gradient-x {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .creative-button {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(45deg, #00AEC7, #8B5CF6, #FF6B6B, #10B981);
+            background-size: 400% 400%;
+            animation: gradient-x 4s ease infinite;
+        }
+        
+        .creative-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .creative-button:hover::before {
+            left: 100%;
+        }
+        
+        .parallax-element {
+            transform-style: preserve-3d;
+        }
+        
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+        
+        .tilt-card:hover {
+            transform: rotateX(5deg) rotateY(5deg) scale(1.02);
+        }
+        
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .neon-glow {
+            box-shadow: 
+                0 0 5px currentColor,
+                0 0 10px currentColor,
+                0 0 15px currentColor,
+                0 0 20px currentColor;
+        }
+        
+        .creative-cursor {
+            cursor: none;
+        }
+        
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #00AEC7, #8B5CF6);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: difference;
+        }
+        
+        .interactive-element:hover ~ .custom-cursor {
+            transform: scale(2);
+        }
+        
+        /* Enhanced Responsive Typography */
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem !important;
+                line-height: 1.1 !important;
+                letter-spacing: -0.02em;
+            }
+            .hero-subtitle {
+                font-size: 1rem !important;
+                line-height: 1.4;
+            }
+            .section-title {
+                font-size: 2rem !important;
+                line-height: 1.2;
+            }
+            .section-subtitle {
+                font-size: 1rem !important;
+            }
+            .creative-button {
+                font-size: 0.875rem !important;
+                padding: 0.75rem 1.5rem !important;
+            }
+        }
+        
+        @media (min-width: 481px) and (max-width: 640px) {
+            .hero-title {
+                font-size: 2.5rem !important;
+                line-height: 1.1 !important;
+                letter-spacing: -0.02em;
+            }
+            .hero-subtitle {
+                font-size: 1.125rem !important;
+                line-height: 1.4;
+            }
+            .section-title {
+                font-size: 2.25rem !important;
+            }
+            .section-subtitle {
+                font-size: 1.125rem !important;
+            }
+        }
+        
+        @media (min-width: 641px) and (max-width: 768px) {
+            .hero-title {
+                font-size: 3.5rem !important;
+                line-height: 1.1 !important;
+                letter-spacing: -0.02em;
+            }
+            .hero-subtitle {
+                font-size: 1.25rem !important;
+            }
+            .section-title {
+                font-size: 3rem !important;
+            }
+            .section-subtitle {
+                font-size: 1.25rem !important;
+            }
+        }
+        
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .hero-title {
+                font-size: 4rem !important;
+                line-height: 1.1 !important;
+                letter-spacing: -0.02em;
+            }
+            .hero-subtitle {
+                font-size: 1.5rem !important;
+            }
+            .section-title {
+                font-size: 3.5rem !important;
+            }
+            .section-subtitle {
+                font-size: 1.5rem !important;
+            }
+        }
+        
+        @media (min-width: 1025px) {
+            .hero-title {
+                font-size: 5rem !important;
+                line-height: 1.05 !important;
+                letter-spacing: -0.02em;
+            }
+            .hero-subtitle {
+                font-size: 1.75rem !important;
+            }
+            .section-title {
+                font-size: 4rem !important;
+            }
+            .section-subtitle {
+                font-size: 1.75rem !important;
+            }
+        }
+        
+        /* Mobile-first responsive adjustments */
+        @media (max-width: 640px) {
+            .floating-shapes {
+                display: none; /* Hide complex animations on mobile for performance */
+            }
+            
+            .mockup-3d {
+                animation: none; /* Disable 3D animations on mobile */
+            }
+            
+            .hero-animation {
+                animation: none; /* Simplify animations on mobile */
+            }
+            
+            .particle {
+                display: none; /* Hide particles on mobile */
+            }
+            
+            .glitch::before,
+            .glitch::after {
+                display: none; /* Disable glitch effect on mobile */
+            }
+        }
+        
+        /* Reduce motion for users who prefer it */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .floating-shapes,
+            .particle,
+            .glitch::before,
+            .glitch::after {
+                display: none;
+            }
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+        
+        .shape-1 {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            top: 60%;
+            right: 15%;
+            animation-delay: -5s;
+        }
+        
+        .shape-3 {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: -10s;
+        }
+        
+        .shape-4 {
+            top: 30%;
+            right: 30%;
+            animation-delay: -15s;
+        }
+        
+        .hero-animation {
+            animation: heroFloat 8s ease-in-out infinite;
+        }
+        
+        .cube-glow {
+            animation: glow 4s ease-in-out infinite alternate;
+        }
+        
+        .text-glow {
+            text-shadow: 0 0 20px rgba(0, 174, 199, 0.5);
+        }
+        
+        .neon-border {
+            border: 2px solid transparent;
+            background: linear-gradient(45deg, #00AEC7, #8B5CF6, #FF6B6B) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: exclude;
+            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+        }
+        
+        .slide-in {
+            animation: slideIn 1.2s ease-out forwards;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        
+        .slide-in-delay-1 { animation-delay: 0.3s; }
+        .slide-in-delay-2 { animation-delay: 0.6s; }
+        .slide-in-delay-3 { animation-delay: 0.9s; }
+        
+        .scale-in {
+            animation: scaleIn 1s ease-out forwards;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        
+        .rotate-in {
+            animation: rotateIn 1.5s ease-out forwards;
+            opacity: 0;
+            transform: rotate(-10deg) scale(0.9);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(90deg); }
+            50% { transform: translateY(-40px) rotate(180deg); }
+            75% { transform: translateY(-20px) rotate(270deg); }
+            100% { transform: translateY(0px) rotate(360deg); }
+        }
+        
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(2deg); }
+            50% { transform: translateY(-10px) rotate(-1deg); }
+            75% { transform: translateY(-25px) rotate(1deg); }
+        }
+        
+        @keyframes glow {
+            0% { box-shadow: 0 0 20px rgba(0, 174, 199, 0.3), 0 0 40px rgba(139, 92, 246, 0.2); }
+            100% { box-shadow: 0 0 40px rgba(0, 174, 199, 0.6), 0 0 80px rgba(139, 92, 246, 0.4); }
+        }
+        
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes scaleIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes rotateIn {
+            to {
+                opacity: 1;
+                transform: rotate(0deg) scale(1);
+            }
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #00AEC7 0%, #8B5CF6 50%, #FF6B6B 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 174, 199, 0.4);
+        }
+        
+        .btn-secondary {
+            border: 2px solid transparent;
+            background: linear-gradient(45deg, #00AEC7, #8B5CF6) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: exclude;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #00AEC7 0%, #8B5CF6 100%);
+            color: white;
+            transform: translateY(-3px) scale(1.05);
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .language-icon {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .language-icon:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+        
+        .mockup-3d {
+            transform-style: preserve-3d;
+            animation: rotate3D 15s infinite linear;
+        }
+        
+        @keyframes rotate3D {
+            0% { transform: rotateY(0deg) rotateX(10deg); }
+            100% { transform: rotateY(360deg) rotateX(10deg); }
+        }
+        
+        .holographic {
+            background: linear-gradient(45deg, 
+                rgba(0, 174, 199, 0.1) 0%, 
+                rgba(139, 92, 246, 0.1) 25%, 
+                rgba(255, 107, 107, 0.1) 50%, 
+                rgba(16, 185, 129, 0.1) 75%, 
+                rgba(0, 174, 199, 0.1) 100%);
+            background-size: 400% 400%;
+            animation: holographicShift 8s ease infinite;
+        }
+        
+        @keyframes holographicShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .typing-animation {
+            overflow: hidden;
+            border-right: 3px solid #00AEC7;
+            white-space: nowrap;
+            animation: typing 4s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #00AEC7; }
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #00AEC7;
+            border-radius: 50%;
+            animation: particle-float 6s infinite ease-in-out;
+        }
+        
+        @keyframes particle-float {
+            0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            50% { transform: translateY(-100px) translateX(50px); }
+        }
+        
+        .glitch {
+            position: relative;
+        }
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            animation: glitch-1 2s infinite;
+            color: #FF6B6B;
+            z-index: -1;
+        }
+        
+        .glitch::after {
+            animation: glitch-2 2s infinite;
+            color: #00AEC7;
+            z-index: -2;
+        }
+        
+        @keyframes glitch-1 {
+            0%, 14%, 15%, 49%, 50%, 99%, 100% { transform: translate(0); }
+            15%, 49% { transform: translate(-2px, 2px); }
+        }
+        
+        @keyframes glitch-2 {
+            0%, 20%, 21%, 62%, 63%, 99%, 100% { transform: translate(0); }
+            21%, 62% { transform: translate(2px, -2px); }
+        }
+    </style>
+</head>
+<body class="font-body text-white bg-slate-900 overflow-x-hidden">
+    <!-- Floating Background Shapes -->
+    <div class="floating-shapes">
+        <div class="shape shape-1">
+            <svg width="100" height="100" viewBox="0 0 100 100">
+                <polygon points="50,10 90,30 90,70 50,90 10,70 10,30" fill="url(#shapeGradient1)" opacity="0.3"/>
+                <defs>
+                    <linearGradient id="shapeGradient1">
+                        <stop offset="0%" style="stop-color:#00AEC7"/>
+                        <stop offset="100%" style="stop-color:#8B5CF6"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+        <div class="shape shape-2">
+            <div class="w-20 h-20 bg-gradient-to-br from-warm-coral to-electric-purple rounded-full"></div>
+        </div>
+        <div class="shape shape-3">
+            <svg width="80" height="80" viewBox="0 0 80 80">
+                <rect x="10" y="10" width="60" height="60" fill="url(#shapeGradient2)" opacity="0.3" rx="15"/>
+                <defs>
+                    <linearGradient id="shapeGradient2">
+                        <stop offset="0%" style="stop-color:#10B981"/>
+                        <stop offset="100%" style="stop-color:#F59E0B"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+        <div class="shape shape-4">
+            <div class="w-16 h-16 bg-gradient-to-br from-cyber-yellow to-neon-green transform rotate-45"></div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor hidden lg:block"></div>
+    
+    <!-- Creative Background Elements -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="floating-orb w-32 h-32 bg-gradient-to-br from-aqua-blue/20 to-electric-purple/20 top-10 left-10"></div>
+        <div class="floating-orb w-24 h-24 bg-gradient-to-br from-warm-coral/20 to-cyber-yellow/20 top-1/3 right-20"></div>
+        <div class="floating-orb w-40 h-40 bg-gradient-to-br from-neon-green/20 to-aqua-blue/20 bottom-20 left-1/4"></div>
+        <div class="floating-orb w-28 h-28 bg-gradient-to-br from-electric-purple/20 to-warm-coral/20 bottom-1/3 right-10"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="glass-morphism sticky top-0 z-50 border-b border-white/10 creative-cursor">
+        <div class="creative-grid absolute inset-0 opacity-30"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex justify-between items-center py-3 sm:py-4 lg:py-5">
+                <div class="flex items-center space-x-2 sm:space-x-3 scale-in interactive-element">
+                    <!-- Enhanced Morphing Logo -->
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 relative group">
+                        <div class="morphing-blob w-full h-full bg-gradient-to-br from-aqua-blue via-electric-purple to-warm-coral neon-glow opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg viewBox="0 0 40 40" class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 animate-rotate-slow">
+                                <polygon points="20,4 34,11 34,29 20,36 6,29 6,11" 
+                                         fill="url(#logoGradient)" stroke="url(#logoStroke)" stroke-width="1.5"/>
+                                <defs>
+                                    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#ffffff"/>
+                                        <stop offset="50%" style="stop-color:#00AEC7"/>
+                                        <stop offset="100%" style="stop-color:#8B5CF6"/>
+                                    </linearGradient>
+                                    <linearGradient id="logoStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#00AEC7"/>
+                                        <stop offset="100%" style="stop-color:#8B5CF6"/>
+                                    </linearGradient>
+                                </defs>
+                                <text x="20" y="25" text-anchor="middle" fill="white" font-size="8" font-weight="900" font-family="Space Grotesk" class="text-shadow">UX</text>
+                            </svg>
+                        </div>
+                        <!-- Floating particles around logo -->
+                        <div class="absolute -top-2 -right-2 w-2 h-2 bg-aqua-blue rounded-full animate-bounce-slow opacity-60"></div>
+                        <div class="absolute -bottom-2 -left-2 w-1.5 h-1.5 bg-electric-purple rounded-full animate-bounce-slow opacity-60" style="animation-delay: 1s;"></div>
+                        <div class="absolute top-1/2 -right-3 w-1 h-1 bg-warm-coral rounded-full animate-bounce-slow opacity-60" style="animation-delay: 2s;"></div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-heading font-black text-shimmer">UXPLORE</span>
+                        <span class="text-xs sm:text-sm text-aqua-blue/80 font-medium tracking-wider hidden sm:block">Design • Learn • Create</span>
+                    </div>
+                </div>
+                
+                <nav class="hidden lg:flex items-center space-x-6 xl:space-x-8">
+                    <a href="#home" class="interactive-element relative group text-white/80 hover:text-neon-green transition-all duration-300 font-semibold text-sm xl:text-base">
+                        <span class="relative z-10">🏠 Home</span>
+                        <div class="absolute inset-0 bg-neon-green/20 rounded-lg scale-0 group-hover:scale-100 transition-transform duration-300 -z-10"></div>
+                        <div class="absolute -bottom-1 left-0 w-0 h-0.5 bg-neon-green group-hover:w-full transition-all duration-300"></div>
+                    </a>
+                    <a href="#courses" class="interactive-element relative group text-white/80 hover:text-aqua-blue transition-all duration-300 font-semibold text-sm xl:text-base">
+                        <span class="relative z-10">📚 Courses</span>
+                        <div class="absolute inset-0 bg-aqua-blue/20 rounded-lg scale-0 group-hover:scale-100 transition-transform duration-300 -z-10"></div>
+                        <div class="absolute -bottom-1 left-0 w-0 h-0.5 bg-aqua-blue group-hover:w-full transition-all duration-300"></div>
+                    </a>
+                    <a href="#community" class="interactive-element relative group text-white/80 hover:text-electric-purple transition-all duration-300 font-semibold text-sm xl:text-base">
+                        <span class="relative z-10">🤝 Community</span>
+                        <div class="absolute inset-0 bg-electric-purple/20 rounded-lg scale-0 group-hover:scale-100 transition-transform duration-300 -z-10"></div>
+                        <div class="absolute -bottom-1 left-0 w-0 h-0.5 bg-electric-purple group-hover:w-full transition-all duration-300"></div>
+                    </a>
+                    <a href="#about" class="interactive-element relative group text-white/80 hover:text-warm-coral transition-all duration-300 font-semibold text-sm xl:text-base">
+                        <span class="relative z-10">ℹ️ About</span>
+                        <div class="absolute inset-0 bg-warm-coral/20 rounded-lg scale-0 group-hover:scale-100 transition-transform duration-300 -z-10"></div>
+                        <div class="absolute -bottom-1 left-0 w-0 h-0.5 bg-warm-coral group-hover:w-full transition-all duration-300"></div>
+                    </a>
+                    <div class="holographic-card rounded-full px-4 py-2 border border-white/20">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-sm animate-pulse">🌐</span>
+                            <select id="language-selector" class="text-sm border-none bg-transparent text-white/90 focus:outline-none font-semibold cursor-pointer">
+                                <option value="EN">EN</option>
+                                <option value="ES">ES</option>
+                                <option value="FR">FR</option>
+                                <option value="DE">DE</option>
+                                <option value="ZH">ZH</option>
+                            </select>
+                        </div>
+                    </div>
+                </nav>
+                
+                <!-- Enhanced Mobile menu button -->
+                <button id="mobile-menu-btn" class="lg:hidden interactive-element relative group p-3 rounded-xl glass-morphism border border-white/20 hover:border-aqua-blue/50 transition-all duration-300">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white/80 group-hover:text-aqua-blue transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <div class="absolute inset-0 bg-aqua-blue/20 rounded-xl scale-0 group-hover:scale-100 transition-transform duration-300 -z-10"></div>
+                </button>
+            </div>
+            
+            <!-- Enhanced Mobile menu -->
+            <div id="mobile-menu" class="lg:hidden hidden glass-morphism border-t border-white/10 backdrop-blur-xl">
+                <div class="creative-grid absolute inset-0 opacity-20"></div>
+                <div class="relative z-10 px-4 py-6 space-y-6">
+                    <div class="flex flex-col space-y-4">
+                        <a href="#home" class="interactive-element group flex items-center space-x-3 text-white/80 hover:text-neon-green transition-all duration-300 font-semibold text-lg py-3 px-4 rounded-xl hover:bg-neon-green/10">
+                            <span class="text-2xl group-hover:animate-bounce">🏠</span>
+                            <span>Home</span>
+                            <div class="ml-auto w-2 h-2 bg-neon-green rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </a>
+                        <a href="#courses" class="interactive-element group flex items-center space-x-3 text-white/80 hover:text-aqua-blue transition-all duration-300 font-semibold text-lg py-3 px-4 rounded-xl hover:bg-aqua-blue/10">
+                            <span class="text-2xl group-hover:animate-bounce">📚</span>
+                            <span>Courses</span>
+                            <div class="ml-auto w-2 h-2 bg-aqua-blue rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </a>
+                        <a href="#community" class="interactive-element group flex items-center space-x-3 text-white/80 hover:text-electric-purple transition-all duration-300 font-semibold text-lg py-3 px-4 rounded-xl hover:bg-electric-purple/10">
+                            <span class="text-2xl group-hover:animate-bounce">🤝</span>
+                            <span>Community</span>
+                            <div class="ml-auto w-2 h-2 bg-electric-purple rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </a>
+                        <a href="#about" class="interactive-element group flex items-center space-x-3 text-white/80 hover:text-warm-coral transition-all duration-300 font-semibold text-lg py-3 px-4 rounded-xl hover:bg-warm-coral/10">
+                            <span class="text-2xl group-hover:animate-bounce">ℹ️</span>
+                            <span>About</span>
+                            <div class="ml-auto w-2 h-2 bg-warm-coral rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </a>
+                    </div>
+                    
+                    <div class="border-t border-white/10 pt-4">
+                        <div class="holographic-card rounded-2xl px-6 py-4 border border-white/20">
+                            <div class="flex items-center justify-center space-x-3">
+                                <span class="text-xl animate-pulse">🌐</span>
+                                <select id="mobile-language-selector" class="text-base border-none bg-transparent text-white/90 focus:outline-none font-semibold cursor-pointer">
+                                    <option value="EN">English</option>
+                                    <option value="ES">Español</option>
+                                    <option value="FR">Français</option>
+                                    <option value="DE">Deutsch</option>
+                                    <option value="ZH">中文</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ultra-Creative Hero Section -->
+    <section id="home" class="relative overflow-hidden py-8 sm:py-12 md:py-16 lg:py-20 xl:py-24 hero-bg min-h-screen flex items-center creative-cursor">
+        <!-- Animated Background Grid -->
+        <div class="creative-grid absolute inset-0 opacity-20"></div>
+        
+        <!-- Floating Interactive Elements -->
+        <div class="absolute inset-0 pointer-events-none">
+            <!-- Morphing Shapes -->
+            <div class="absolute top-20 left-10 w-32 h-32 morphing-blob bg-gradient-to-br from-aqua-blue/30 to-electric-purple/30 animate-float"></div>
+            <div class="absolute top-1/3 right-20 w-24 h-24 morphing-blob bg-gradient-to-br from-warm-coral/30 to-cyber-yellow/30 animate-float" style="animation-delay: 2s;"></div>
+            <div class="absolute bottom-32 left-1/4 w-40 h-40 morphing-blob bg-gradient-to-br from-neon-green/30 to-aqua-blue/30 animate-float" style="animation-delay: 4s;"></div>
+            
+            <!-- Geometric Patterns -->
+            <div class="absolute top-1/4 left-1/3 w-16 h-16 border-2 border-electric-purple/40 rotate-45 animate-rotate-slow"></div>
+            <div class="absolute bottom-1/3 right-1/4 w-12 h-12 border-2 border-warm-coral/40 animate-pulse-glow"></div>
+            <div class="absolute top-2/3 left-1/5 w-8 h-8 bg-aqua-blue/40 rounded-full animate-bounce-slow"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+            <div class="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 xl:gap-20 items-center">
+                <div class="text-center lg:text-left order-2 lg:order-1 space-y-6 sm:space-y-8 md:space-y-10">
+                    <!-- Floating Badge -->
+                    <div class="slide-in">
+                        <div class="inline-flex items-center space-x-2 holographic-card px-4 py-2 sm:px-6 sm:py-3 rounded-full border border-white/20 backdrop-blur-xl">
+                            <div class="w-2 h-2 bg-neon-green rounded-full animate-pulse"></div>
+                            <span class="text-xs sm:text-sm font-bold text-white/90 tracking-wider uppercase">🚀 The Future of Design Education</span>
+                            <div class="w-2 h-2 bg-aqua-blue rounded-full animate-pulse" style="animation-delay: 0.5s;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Main Headline with Creative Typography -->
+                    <div class="slide-in slide-in-delay-1">
+                        <h1 class="hero-title font-heading font-black leading-tight">
+                            <span class="block mb-2 sm:mb-4">
+                                <span class="text-white">Learn </span>
+                                <span class="relative inline-block">
+                                    <span class="bg-gradient-to-r from-aqua-blue via-electric-purple to-warm-coral bg-clip-text text-transparent animate-gradient-x font-black">UI/UX</span>
+                                    <div class="absolute -inset-1 bg-gradient-to-r from-aqua-blue/30 via-electric-purple/30 to-warm-coral/30 blur-lg animate-pulse"></div>
+                                </span>
+                                <span class="text-white"> in your</span>
+                            </span>
+                            <span class="block text-shimmer mb-2 sm:mb-4 relative">
+                                <span class="relative z-10 bg-gradient-to-r from-neon-green via-cyber-yellow to-electric-purple bg-clip-text text-transparent animate-gradient-x">language</span>
+                                <div class="absolute inset-0 bg-gradient-to-r from-neon-green/20 via-cyber-yellow/20 to-electric-purple/20 blur-xl animate-pulse"></div>
+                                <div class="absolute -top-2 -right-2 w-4 h-4 bg-cyber-yellow rounded-full animate-bounce opacity-80"></div>
+                                <div class="absolute -bottom-2 -left-2 w-3 h-3 bg-neon-green rounded-full animate-bounce opacity-80" style="animation-delay: 0.5s;"></div>
+                            </span>
+                            <span class="block">
+                                <span class="text-white">for </span>
+                                <span class="relative inline-block">
+                                    <span class="bg-gradient-to-r from-warm-coral via-solar-orange to-cyber-yellow bg-clip-text text-transparent neon-glow animate-pulse-glow font-black">FREE</span>
+                                    <div class="absolute -inset-3 bg-gradient-to-r from-warm-coral/30 via-solar-orange/30 to-cyber-yellow/30 blur-xl animate-pulse"></div>
+                                    <div class="absolute -top-3 -right-3 w-6 h-6 bg-gradient-to-br from-warm-coral to-solar-orange rounded-full animate-spin opacity-60"></div>
+                                    <div class="absolute -bottom-3 -left-3 w-5 h-5 bg-gradient-to-br from-cyber-yellow to-warm-coral rounded-full animate-bounce opacity-60" style="animation-delay: 1s;"></div>
+                                </span>
+                                <span class="text-white relative">
+                                    .
+                                    <div class="absolute -top-1 -right-1 w-2 h-2 bg-electric-purple rounded-full animate-ping opacity-75"></div>
+                                </span>
+                            </span>
+                        </h1>
+                    </div>
+                    
+                    <!-- Enhanced Subtitle -->
+                    <div class="slide-in slide-in-delay-2">
+                        <p class="hero-subtitle text-white/80 font-medium leading-relaxed px-4 sm:px-0">
+                            <span class="inline-flex items-center space-x-2 mr-4 mb-2 sm:mb-0">
+                                <span class="w-2 h-2 bg-aqua-blue rounded-full animate-pulse"></span>
+                                <span>🌍 Accessible lessons</span>
+                            </span>
+                            <span class="inline-flex items-center space-x-2 mr-4 mb-2 sm:mb-0">
+                                <span class="w-2 h-2 bg-electric-purple rounded-full animate-pulse" style="animation-delay: 0.3s;"></span>
+                                <span>🎨 Real-world projects</span>
+                            </span>
+                            <span class="inline-flex items-center space-x-2">
+                                <span class="w-2 h-2 bg-warm-coral rounded-full animate-pulse" style="animation-delay: 0.6s;"></span>
+                                <span>🤝 Global community</span>
+                            </span>
+                        </p>
+                    </div>
+                    
+                    <!-- Creative CTA Buttons -->
+                    <div class="slide-in slide-in-delay-3">
+                        <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center lg:justify-start px-4 sm:px-0">
+                            <a href="#courses" class="interactive-element creative-button text-white px-6 sm:px-8 md:px-10 lg:px-12 py-4 sm:py-5 md:py-6 rounded-2xl font-bold text-base sm:text-lg md:text-xl relative group overflow-hidden w-full sm:w-auto transform hover:scale-105 transition-all duration-300 inline-block text-center">
+                                <span class="relative z-10 flex items-center justify-center space-x-2">
+                                    <span class="text-xl sm:text-2xl group-hover:animate-bounce">🎯</span>
+                                    <span>Start Learning Now</span>
+                                </span>
+                                <div class="absolute inset-0 bg-gradient-to-r from-aqua-blue via-electric-purple to-warm-coral opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+                            </a>
+                            
+                            <a href="#courses" class="interactive-element glass-morphism border-2 border-aqua-blue/50 text-aqua-blue hover:text-white px-6 sm:px-8 md:px-10 lg:px-12 py-4 sm:py-5 md:py-6 rounded-2xl font-bold text-base sm:text-lg md:text-xl relative group overflow-hidden w-full sm:w-auto transform hover:scale-105 transition-all duration-300 inline-block text-center">
+                                <span class="relative z-10 flex items-center justify-center space-x-2">
+                                    <span class="text-xl sm:text-2xl group-hover:animate-bounce">🔍</span>
+                                    <span>Explore Courses</span>
+                                </span>
+                                <div class="absolute inset-0 bg-aqua-blue opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Creative Stats Section -->
+                    <div class="slide-in slide-in-delay-3">
+                        <div class="grid grid-cols-3 gap-4 sm:gap-6 md:gap-8 max-w-md mx-auto lg:mx-0">
+                            <div class="text-center group">
+                                <div class="holographic-card rounded-2xl p-4 sm:p-6 border border-white/20 group-hover:border-aqua-blue/50 transition-all duration-300">
+                                    <div class="text-2xl sm:text-3xl md:text-4xl font-black text-aqua-blue mb-2 group-hover:animate-pulse">50K+</div>
+                                    <div class="text-xs sm:text-sm text-white/60 font-medium">Students</div>
+                                    <div class="w-full h-1 bg-aqua-blue/20 rounded-full mt-2 overflow-hidden">
+                                        <div class="h-full bg-aqua-blue rounded-full w-4/5 animate-pulse"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center group">
+                                <div class="holographic-card rounded-2xl p-4 sm:p-6 border border-white/20 group-hover:border-electric-purple/50 transition-all duration-300">
+                                    <div class="text-2xl sm:text-3xl md:text-4xl font-black text-electric-purple mb-2 group-hover:animate-pulse">12+</div>
+                                    <div class="text-xs sm:text-sm text-white/60 font-medium">Languages</div>
+                                    <div class="w-full h-1 bg-electric-purple/20 rounded-full mt-2 overflow-hidden">
+                                        <div class="h-full bg-electric-purple rounded-full w-3/4 animate-pulse" style="animation-delay: 0.3s;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center group">
+                                <div class="holographic-card rounded-2xl p-4 sm:p-6 border border-white/20 group-hover:border-warm-coral/50 transition-all duration-300">
+                                    <div class="text-2xl sm:text-3xl md:text-4xl font-black text-warm-coral mb-2 group-hover:animate-pulse">100%</div>
+                                    <div class="text-xs sm:text-sm text-white/60 font-medium">Free</div>
+                                    <div class="w-full h-1 bg-warm-coral/20 rounded-full mt-2 overflow-hidden">
+                                        <div class="h-full bg-warm-coral rounded-full w-full animate-pulse" style="animation-delay: 0.6s;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ultra-Creative 3D Mockup Section -->
+                <div class="relative order-1 lg:order-2 mb-8 lg:mb-0">
+                    <div class="relative max-w-lg mx-auto">
+                        <!-- Main Device Mockup -->
+                        <div class="tilt-card relative">
+                            <div class="glass-morphism rounded-3xl sm:rounded-[2rem] p-6 sm:p-8 md:p-10 border-2 border-white/20 shadow-2xl backdrop-blur-2xl">
+                                <!-- Device Header -->
+                                <div class="flex items-center justify-between mb-6 sm:mb-8">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-4 h-4 bg-warm-coral rounded-full animate-pulse neon-glow"></div>
+                                        <div class="w-4 h-4 bg-cyber-yellow rounded-full animate-pulse neon-glow" style="animation-delay: 0.2s;"></div>
+                                        <div class="w-4 h-4 bg-neon-green rounded-full animate-pulse neon-glow" style="animation-delay: 0.4s;"></div>
+                                    </div>
+                                    <div class="text-xs sm:text-sm text-white/60 font-mono">UXPLORE.app</div>
+                                </div>
+                                
+                                <!-- Content Area -->
+                                <div class="space-y-4 sm:space-y-6">
+                                    <!-- Header Bar -->
+                                    <div class="h-6 sm:h-8 bg-gradient-to-r from-aqua-blue via-electric-purple to-warm-coral rounded-xl animate-gradient-x"></div>
+                                    
+                                    <!-- Feature Cards -->
+                                    <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                                        <div class="holographic-card rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-white/10 group hover:border-aqua-blue/50 transition-all duration-300">
+                                            <div class="w-8 h-8 sm:w-10 sm:h-10 bg-aqua-blue/20 rounded-lg mb-2 sm:mb-3 flex items-center justify-center group-hover:bg-aqua-blue/40 transition-colors duration-300">
+                                                <span class="text-lg sm:text-xl">🎨</span>
+                                            </div>
+                                            <div class="h-2 bg-white/20 rounded-full mb-1"></div>
+                                            <div class="h-2 bg-white/10 rounded-full w-3/4"></div>
+                                        </div>
+                                        <div class="holographic-card rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-white/10 group hover:border-electric-purple/50 transition-all duration-300">
+                                            <div class="w-8 h-8 sm:w-10 sm:h-10 bg-electric-purple/20 rounded-lg mb-2 sm:mb-3 flex items-center justify-center group-hover:bg-electric-purple/40 transition-colors duration-300">
+                                                <span class="text-lg sm:text-xl">📱</span>
+                                            </div>
+                                            <div class="h-2 bg-white/20 rounded-full mb-1"></div>
+                                            <div class="h-2 bg-white/10 rounded-full w-2/3"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Progress Bars -->
+                                    <div class="space-y-3">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="flex-1 h-3 bg-white/10 rounded-full overflow-hidden">
+                                                <div class="h-full bg-gradient-to-r from-aqua-blue to-electric-purple rounded-full w-4/5 animate-pulse"></div>
+                                            </div>
+                                            <span class="text-xs text-white/60">80%</span>
+                                        </div>
+                                        <div class="flex items-center space-x-3">
+                                            <div class="flex-1 h-3 bg-white/10 rounded-full overflow-hidden">
+                                                <div class="h-full bg-gradient-to-r from-electric-purple to-warm-coral rounded-full w-3/5 animate-pulse" style="animation-delay: 0.3s;"></div>
+                                            </div>
+                                            <span class="text-xs text-white/60">60%</span>
+                                        </div>
+                                        <div class="flex items-center space-x-3">
+                                            <div class="flex-1 h-3 bg-white/10 rounded-full overflow-hidden">
+                                                <div class="h-full bg-gradient-to-r from-warm-coral to-neon-green rounded-full w-full animate-pulse" style="animation-delay: 0.6s;"></div>
+                                            </div>
+                                            <span class="text-xs text-white/60">100%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating Language Badges with Enhanced Design -->
+                        <div class="absolute -top-6 -right-6 sm:-top-8 sm:-right-8 md:-top-10 md:-right-10 animate-float">
+                            <div class="glass-morphism rounded-2xl p-3 sm:p-4 border-2 border-aqua-blue/50 neon-glow group hover:scale-110 transition-all duration-300">
+                                <span class="text-2xl sm:text-3xl md:text-4xl group-hover:animate-bounce">🇪🇸</span>
+                                <div class="absolute -inset-1 bg-aqua-blue/20 rounded-2xl blur-sm -z-10"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute top-1/2 -left-8 sm:-left-10 md:-left-12 animate-float" style="animation-delay: 2s;">
+                            <div class="glass-morphism rounded-2xl p-3 sm:p-4 border-2 border-electric-purple/50 neon-glow group hover:scale-110 transition-all duration-300">
+                                <span class="text-2xl sm:text-3xl md:text-4xl group-hover:animate-bounce">🇫🇷</span>
+                                <div class="absolute -inset-1 bg-electric-purple/20 rounded-2xl blur-sm -z-10"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute -bottom-6 right-8 sm:-bottom-8 sm:right-10 md:-bottom-10 md:right-12 animate-float" style="animation-delay: 4s;">
+                            <div class="glass-morphism rounded-2xl p-3 sm:p-4 border-2 border-warm-coral/50 neon-glow group hover:scale-110 transition-all duration-300">
+                                <span class="text-2xl sm:text-3xl md:text-4xl group-hover:animate-bounce">🇩🇪</span>
+                                <div class="absolute -inset-1 bg-warm-coral/20 rounded-2xl blur-sm -z-10"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute top-1/4 -right-4 sm:-right-6 md:-right-8 animate-float" style="animation-delay: 6s;">
+                            <div class="glass-morphism rounded-2xl p-3 sm:p-4 border-2 border-neon-green/50 neon-glow group hover:scale-110 transition-all duration-300">
+                                <span class="text-2xl sm:text-3xl md:text-4xl group-hover:animate-bounce">🇨🇳</span>
+                                <div class="absolute -inset-1 bg-neon-green/20 rounded-2xl blur-sm -z-10"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute bottom-1/4 -left-6 sm:-left-8 md:-left-10 animate-float" style="animation-delay: 8s;">
+                            <div class="glass-morphism rounded-2xl p-3 sm:p-4 border-2 border-cyber-yellow/50 neon-glow group hover:scale-110 transition-all duration-300">
+                                <span class="text-2xl sm:text-3xl md:text-4xl group-hover:animate-bounce">🇯🇵</span>
+                                <div class="absolute -inset-1 bg-cyber-yellow/20 rounded-2xl blur-sm -z-10"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 sm:py-20 md:py-24 lg:py-32 bg-slate-800 relative overflow-hidden">
+        <div class="creative-grid absolute inset-0 opacity-10"></div>
+        
+        <!-- Floating Background Elements -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="floating-orb w-40 h-40 bg-gradient-to-br from-aqua-blue/10 to-electric-purple/10 top-20 left-10 animate-float"></div>
+            <div class="floating-orb w-32 h-32 bg-gradient-to-br from-warm-coral/10 to-cyber-yellow/10 bottom-20 right-20 animate-float" style="animation-delay: 3s;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 sm:mb-16 md:mb-20">
+                <div class="flex items-center justify-center space-x-4 sm:space-x-6 mb-4 sm:mb-6">
+                    <!-- Enhanced Morphing Logo -->
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 relative group">
+                        <div class="morphing-blob w-full h-full bg-gradient-to-br from-aqua-blue via-electric-purple to-warm-coral neon-glow opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg viewBox="0 0 40 40" class="w-8 h-8 sm:w-12 sm:h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 animate-rotate-slow">
+                                <polygon points="20,4 34,11 34,29 20,36 6,29 6,11" 
+                                         fill="url(#aboutLogoGradient)" stroke="url(#aboutLogoStroke)" stroke-width="1.5"/>
+                                <defs>
+                                    <linearGradient id="aboutLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#ffffff"/>
+                                        <stop offset="50%" style="stop-color:#00AEC7"/>
+                                        <stop offset="100%" style="stop-color:#8B5CF6"/>
+                                    </linearGradient>
+                                    <linearGradient id="aboutLogoStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#00AEC7"/>
+                                        <stop offset="100%" style="stop-color:#8B5CF6"/>
+                                    </linearGradient>
+                                </defs>
+                                <text x="20" y="25" text-anchor="middle" fill="white" font-size="8" font-weight="900" font-family="Space Grotesk" class="text-shadow">UX</text>
+                            </svg>
+                        </div>
+                        <!-- Floating particles around logo -->
+                        <div class="absolute -top-2 -right-2 w-2 h-2 bg-aqua-blue rounded-full animate-bounce-slow opacity-60"></div>
+                        <div class="absolute -bottom-2 -left-2 w-1.5 h-1.5 bg-electric-purple rounded-full animate-bounce-slow opacity-60" style="animation-delay: 1s;"></div>
+                        <div class="absolute top-1/2 -right-3 w-1 h-1 bg-warm-coral rounded-full animate-bounce-slow opacity-60" style="animation-delay: 2s;"></div>
+                    </div>
+                    
+                    <h2 class="section-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black text-white text-glow">
+                        <span data-translate="about-title">About</span> <span class="text-electric-purple">UXPLORE</span>
+                    </h2>
+                </div>
+                <p class="section-subtitle text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 font-medium px-4 sm:px-0" data-translate="about-subtitle">
+                    🚀 Breaking barriers in design education worldwide
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 sm:gap-16 lg:gap-20 items-center">
+                <!-- Content Side -->
+                <div class="space-y-8 sm:space-y-10 md:space-y-12">
+                    <div class="space-y-6 sm:space-y-8">
+                        <div class="glass-morphism rounded-3xl p-6 sm:p-8 border border-white/20 hover:border-aqua-blue/50 transition-all duration-300 group">
+                            <div class="flex items-start space-x-4 sm:space-x-6">
+                                <div class="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-aqua-blue to-electric-purple rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                                    <span class="text-2xl sm:text-3xl">🌍</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-white mb-3 text-xl sm:text-2xl" data-translate="mission-title">Our Mission</h3>
+                                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed" data-translate="mission-text">
+                                        To democratize design education by providing world-class UI/UX courses in every language, ensuring no one is left behind in the digital revolution.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="glass-morphism rounded-3xl p-6 sm:p-8 border border-white/20 hover:border-warm-coral/50 transition-all duration-300 group">
+                            <div class="flex items-start space-x-4 sm:space-x-6">
+                                <div class="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-warm-coral to-cyber-yellow rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                                    <span class="text-2xl sm:text-3xl">💡</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-white mb-3 text-xl sm:text-2xl" data-translate="vision-title">Our Vision</h3>
+                                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed" data-translate="vision-text">
+                                        A world where language is never a barrier to learning design. Where creativity flows freely across cultures and borders.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="glass-morphism rounded-3xl p-6 sm:p-8 border border-white/20 hover:border-neon-green/50 transition-all duration-300 group">
+                            <div class="flex items-start space-x-4 sm:space-x-6">
+                                <div class="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-neon-green to-emerald-500 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                                    <span class="text-2xl sm:text-3xl">🤝</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-white mb-3 text-xl sm:text-2xl" data-translate="values-title">Our Values</h3>
+                                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed" data-translate="values-text">
+                                        Inclusivity, quality, community, and accessibility. We believe great design education should be free and available to everyone.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+                        <div class="text-center holographic-card rounded-2xl p-4 sm:p-6 border border-white/20">
+                            <div class="text-2xl sm:text-3xl font-black text-aqua-blue mb-2">50K+</div>
+                            <div class="text-xs sm:text-sm text-white/60 font-medium" data-translate="stat-students">Students</div>
+                        </div>
+                        <div class="text-center holographic-card rounded-2xl p-4 sm:p-6 border border-white/20">
+                            <div class="text-2xl sm:text-3xl font-black text-electric-purple mb-2">12+</div>
+                            <div class="text-xs sm:text-sm text-white/60 font-medium" data-translate="stat-languages">Languages</div>
+                        </div>
+                        <div class="text-center holographic-card rounded-2xl p-4 sm:p-6 border border-white/20">
+                            <div class="text-2xl sm:text-3xl font-black text-warm-coral mb-2">100+</div>
+                            <div class="text-xs sm:text-sm text-white/60 font-medium" data-translate="stat-courses">Courses</div>
+                        </div>
+                        <div class="text-center holographic-card rounded-2xl p-4 sm:p-6 border border-white/20">
+                            <div class="text-2xl sm:text-3xl font-black text-neon-green mb-2">24/7</div>
+                            <div class="text-xs sm:text-sm text-white/60 font-medium" data-translate="stat-support">Support</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Visual Side -->
+                <div class="relative">
+                    <div class="tilt-card relative max-w-lg mx-auto">
+                        <!-- Main Illustration -->
+                        <div class="glass-morphism rounded-3xl p-8 sm:p-10 md:p-12 border-2 border-white/20 shadow-2xl backdrop-blur-2xl">
+                            <!-- Global Network Visualization -->
+                            <div class="relative w-full h-80 sm:h-96 bg-gradient-to-br from-slate-900/50 to-slate-800/50 rounded-2xl overflow-hidden">
+                                <!-- World Map Representation -->
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div class="relative w-64 h-40 sm:w-80 sm:h-48">
+                                        <!-- Continents as abstract shapes -->
+                                        <div class="absolute top-8 left-12 w-16 h-12 bg-aqua-blue/30 rounded-lg animate-pulse"></div>
+                                        <div class="absolute top-12 right-16 w-20 h-16 bg-electric-purple/30 rounded-lg animate-pulse" style="animation-delay: 0.5s;"></div>
+                                        <div class="absolute bottom-12 left-20 w-12 h-10 bg-warm-coral/30 rounded-lg animate-pulse" style="animation-delay: 1s;"></div>
+                                        <div class="absolute bottom-8 right-12 w-18 h-14 bg-neon-green/30 rounded-lg animate-pulse" style="animation-delay: 1.5s;"></div>
+                                        
+                                        <!-- Connection Lines -->
+                                        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 320 192">
+                                            <defs>
+                                                <linearGradient id="connectionGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                    <stop offset="0%" style="stop-color:#00AEC7;stop-opacity:0.6"/>
+                                                    <stop offset="50%" style="stop-color:#8B5CF6;stop-opacity:0.4"/>
+                                                    <stop offset="100%" style="stop-color:#FF6B6B;stop-opacity:0.6"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <path d="M60 50 Q160 20 240 70" stroke="url(#connectionGradient)" stroke-width="2" fill="none" opacity="0.7">
+                                                <animate attributeName="stroke-dasharray" values="0,200;100,100;0,200" dur="3s" repeatCount="indefinite"/>
+                                            </path>
+                                            <path d="M80 140 Q200 100 280 120" stroke="url(#connectionGradient)" stroke-width="2" fill="none" opacity="0.7">
+                                                <animate attributeName="stroke-dasharray" values="0,200;100,100;0,200" dur="3s" begin="1s" repeatCount="indefinite"/>
+                                            </path>
+                                            <path d="M50 80 Q160 160 260 100" stroke="url(#connectionGradient)" stroke-width="2" fill="none" opacity="0.7">
+                                                <animate attributeName="stroke-dasharray" values="0,200;100,100;0,200" dur="3s" begin="2s" repeatCount="indefinite"/>
+                                            </path>
+                                        </svg>
+                                        
+                                        <!-- Floating Language Indicators -->
+                                        <div class="absolute top-4 left-8 text-2xl animate-bounce">🇺🇸</div>
+                                        <div class="absolute top-6 right-8 text-2xl animate-bounce" style="animation-delay: 0.3s;">🇪🇸</div>
+                                        <div class="absolute bottom-6 left-12 text-2xl animate-bounce" style="animation-delay: 0.6s;">🇫🇷</div>
+                                        <div class="absolute bottom-4 right-16 text-2xl animate-bounce" style="animation-delay: 0.9s;">🇩🇪</div>
+                                        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-3xl animate-pulse">🌍</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Floating Stats -->
+                                <div class="absolute top-4 right-4 glass-morphism rounded-xl p-3 border border-aqua-blue/30">
+                                    <div class="text-aqua-blue font-bold text-sm">Live Students</div>
+                                    <div class="text-white font-black text-lg">2,847</div>
+                                </div>
+                                
+                                <div class="absolute bottom-4 left-4 glass-morphism rounded-xl p-3 border border-electric-purple/30">
+                                    <div class="text-electric-purple font-bold text-sm">Active Courses</div>
+                                    <div class="text-white font-black text-lg">156</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating Elements -->
+                        <div class="absolute -top-6 -right-6 animate-float">
+                            <div class="glass-morphism rounded-2xl p-4 border-2 border-aqua-blue/50 neon-glow">
+                                <span class="text-3xl">🎓</span>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute -bottom-6 -left-6 animate-float" style="animation-delay: 2s;">
+                            <div class="glass-morphism rounded-2xl p-4 border-2 border-warm-coral/50 neon-glow">
+                                <span class="text-3xl">🚀</span>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute top-1/2 -left-8 animate-float" style="animation-delay: 4s;">
+                            <div class="glass-morphism rounded-2xl p-4 border-2 border-neon-green/50 neon-glow">
+                                <span class="text-3xl">💡</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses by Language -->
+    <section id="courses" class="py-16 sm:py-20 md:py-24 lg:py-32 bg-slate-800 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-16 md:mb-20">
+                <h2 class="section-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black text-white mb-4 sm:mb-6 text-glow">
+                    Choose Your <span class="text-aqua-blue">Language</span>
+                </h2>
+                <p class="section-subtitle text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 font-medium px-4 sm:px-0">
+                    🌍 12+ languages • 🎓 Expert-crafted content • 🚀 Start today
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
+                <div class="tilt-card glass-morphism rounded-3xl p-6 sm:p-8 text-center cursor-pointer border border-white/20 hover:border-aqua-blue/50 transition-all duration-300 group">
+                    <div class="text-5xl sm:text-6xl mb-4 group-hover:scale-110 transition-transform duration-300">🇺🇸</div>
+                    <h3 class="font-heading font-bold text-white text-xl mb-2">English</h3>
+                    <p class="text-sm text-aqua-blue font-semibold mb-4">24 courses available</p>
+                    <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-aqua-blue to-electric-purple w-4/5 rounded-full animate-pulse"></div>
+                    </div>
+                </div>
+                
+                <div class="tilt-card glass-morphism rounded-3xl p-6 sm:p-8 text-center cursor-pointer border border-white/20 hover:border-warm-coral/50 transition-all duration-300 group">
+                    <div class="text-5xl sm:text-6xl mb-4 group-hover:scale-110 transition-transform duration-300">🇪🇸</div>
+                    <h3 class="font-heading font-bold text-white text-xl mb-2">Español</h3>
+                    <p class="text-sm text-warm-coral font-semibold mb-4">18 courses available</p>
+                    <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-warm-coral to-cyber-yellow w-3/4 rounded-full animate-pulse" style="animation-delay: 0.2s;"></div>
+                    </div>
+                </div>
+                
+                <div class="tilt-card glass-morphism rounded-3xl p-6 sm:p-8 text-center cursor-pointer border border-white/20 hover:border-electric-purple/50 transition-all duration-300 group">
+                    <div class="text-5xl sm:text-6xl mb-4 group-hover:scale-110 transition-transform duration-300">🇫🇷</div>
+                    <h3 class="font-heading font-bold text-white text-xl mb-2">Français</h3>
+                    <p class="text-sm text-electric-purple font-semibold mb-4">15 courses available</p>
+                    <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-electric-purple to-warm-coral w-3/5 rounded-full animate-pulse" style="animation-delay: 0.4s;"></div>
+                    </div>
+                </div>
+                
+                <div class="tilt-card glass-morphism rounded-3xl p-6 sm:p-8 text-center cursor-pointer border border-white/20 hover:border-neon-green/50 transition-all duration-300 group">
+                    <div class="text-5xl sm:text-6xl mb-4 group-hover:scale-110 transition-transform duration-300">🇩🇪</div>
+                    <h3 class="font-heading font-bold text-white text-xl mb-2">Deutsch</h3>
+                    <p class="text-sm text-neon-green font-semibold mb-4">12 courses available</p>
+                    <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-neon-green to-aqua-blue w-1/2 rounded-full animate-pulse" style="animation-delay: 0.6s;"></div>
+                    </div>
+                </div>
+                
+                <div class="tilt-card glass-morphism rounded-3xl p-6 sm:p-8 text-center cursor-pointer border border-white/20 hover:border-cyber-yellow/50 transition-all duration-300 group">
+                    <div class="text-5xl sm:text-6xl mb-4 group-hover:scale-110 transition-transform duration-300">🇨🇳</div>
+                    <h3 class="font-heading font-bold text-white text-xl mb-2">中文</h3>
+                    <p class="text-sm text-cyber-yellow font-semibold mb-4">20 courses available</p>
+                    <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-cyber-yellow to-neon-green w-4/5 rounded-full animate-pulse" style="animation-delay: 0.8s;"></div>
+                    </div>
+                </div>
+                
+                <div class="tilt-card glass-morphism rounded-3xl p-6 sm:p-8 text-center cursor-pointer border border-white/20 hover:border-aqua-blue/50 transition-all duration-300 group">
+                    <div class="text-5xl sm:text-6xl mb-4 group-hover:scale-110 transition-transform duration-300">🇧🇷</div>
+                    <h3 class="font-heading font-bold text-white text-xl mb-2">Português</h3>
+                    <p class="text-sm text-aqua-blue font-semibold mb-4">14 courses available</p>
+                    <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-aqua-blue to-warm-coral w-3/5 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+                    </div>
+                </div>
+                
+                <div class="tilt-card glass-morphism rounded-3xl p-6 sm:p-8 text-center cursor-pointer border border-white/20 hover:border-electric-purple/50 transition-all duration-300 group">
+                    <div class="text-5xl sm:text-6xl mb-4 group-hover:scale-110 transition-transform duration-300">🇯🇵</div>
+                    <h3 class="font-heading font-bold text-white text-xl mb-2">日本語</h3>
+                    <p class="text-sm text-electric-purple font-semibold mb-4">16 courses available</p>
+                    <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-electric-purple to-cyber-yellow w-2/3 rounded-full animate-pulse" style="animation-delay: 1.2s;"></div>
+                    </div>
+                </div>
+                
+                <div class="tilt-card glass-morphism rounded-3xl p-6 sm:p-8 text-center cursor-pointer border border-white/20 hover:border-white/50 transition-all duration-300 group">
+                    <div class="text-5xl sm:text-6xl mb-4 group-hover:animate-spin transition-transform duration-300">✨</div>
+                    <h3 class="font-heading font-bold text-white text-xl mb-2">More Languages</h3>
+                    <p class="text-sm text-white/80 font-semibold mb-4">5+ more coming soon</p>
+                    <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-aqua-blue via-electric-purple to-warm-coral w-1/3 rounded-full animate-pulse" style="animation-delay: 1.4s;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section class="py-16 sm:py-20 md:py-24 lg:py-32 gradient-bg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-16 md:mb-20">
+                <h2 class="section-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black text-white mb-4 sm:mb-6 text-glow">
+                    How It <span class="text-electric-purple">Works</span>
+                </h2>
+                <p class="section-subtitle text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 font-medium px-4 sm:px-0">
+                    🎯 Three simple steps to design mastery
+                </p>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8 sm:gap-10 md:gap-12">
+                <div class="text-center group sm:col-span-2 md:col-span-1">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 bg-gradient-to-br from-aqua-blue via-electric-purple to-deep-teal rounded-2xl sm:rounded-3xl flex items-center justify-center mx-auto mb-6 sm:mb-8 cube-glow group-hover:scale-110 transition-all duration-500">
+                        <span class="text-3xl sm:text-4xl md:text-5xl text-white">📚</span>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl md:text-3xl font-heading font-black text-white mb-4 sm:mb-6">Learn</h3>
+                    <p class="text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed px-4 sm:px-0">
+                        🎓 Interactive lessons by industry experts<br/>
+                        ⚡ Learn at your own pace<br/>
+                        🛠️ Hands-on exercises
+                    </p>
+                </div>
+                
+                <div class="text-center group">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 bg-gradient-to-br from-warm-coral via-cyber-yellow to-red-400 rounded-2xl sm:rounded-3xl flex items-center justify-center mx-auto mb-6 sm:mb-8 group-hover:scale-110 transition-all duration-500">
+                        <span class="text-3xl sm:text-4xl md:text-5xl text-white">🛠️</span>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl md:text-3xl font-heading font-black text-white mb-4 sm:mb-6">Build</h3>
+                    <p class="text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed px-4 sm:px-0">
+                        🎨 Real-world projects<br/>
+                        📱 Portfolio showcase<br/>
+                        🚀 Growing skills
+                    </p>
+                </div>
+                
+                <div class="text-center group">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 bg-gradient-to-br from-neon-green via-emerald-500 to-green-400 rounded-2xl sm:rounded-3xl flex items-center justify-center mx-auto mb-6 sm:mb-8 group-hover:scale-110 transition-all duration-500">
+                        <span class="text-3xl sm:text-4xl md:text-5xl text-white">🤝</span>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl md:text-3xl font-heading font-black text-white mb-4 sm:mb-6">Share</h3>
+                    <p class="text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed px-4 sm:px-0">
+                        🌍 Global community<br/>
+                        💬 Get feedback<br/>
+                        📈 Grow together
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Stories -->
+    <section class="py-16 sm:py-20 md:py-24 lg:py-32 bg-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-16 md:mb-20">
+                <h2 class="section-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black text-white mb-4 sm:mb-6 text-glow">
+                    Success <span class="text-warm-coral">Stories</span>
+                </h2>
+                <p class="section-subtitle text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 font-medium px-4 sm:px-0">
+                    🌟 Real designers, real transformations
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="tilt-card glass-morphism rounded-3xl p-8 border border-white/20 hover:border-aqua-blue/50 transition-all duration-300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-aqua-blue to-electric-purple rounded-2xl flex items-center justify-center text-white font-black text-2xl mr-4 neon-glow">
+                            M
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-white text-xl">Maria González</h4>
+                            <p class="text-sm text-aqua-blue font-semibold">Madrid, Spain 🇪🇸</p>
+                        </div>
+                    </div>
+                    <p class="text-white/80 italic text-lg leading-relaxed mb-6">
+                        "Learning in Spanish made all the difference. I went from complete beginner to landing my first UX job in 6 months! 🚀"
+                    </p>
+                    <div class="flex space-x-2">
+                        <span class="text-2xl animate-pulse">⭐</span>
+                        <span class="text-2xl animate-pulse" style="animation-delay: 0.1s;">⭐</span>
+                        <span class="text-2xl animate-pulse" style="animation-delay: 0.2s;">⭐</span>
+                        <span class="text-2xl animate-pulse" style="animation-delay: 0.3s;">⭐</span>
+                        <span class="text-2xl animate-pulse" style="animation-delay: 0.4s;">⭐</span>
+                    </div>
+                </div>
+                
+                <div class="tilt-card glass-morphism rounded-3xl p-8 border border-white/20 hover:border-neon-green/50 transition-all duration-300">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-neon-green to-emerald-500 rounded-2xl flex items-center justify-center text-white font-black text-2xl mr-4 neon-glow">
+                            K
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-white text-xl">Kenji Tanaka</h4>
+                            <p class="text-sm text-neon-green font-semibold">Tokyo, Japan 🇯🇵</p>
+                        </div>
+                    </div>
+                    <p class="text-white/80 italic text-lg leading-relaxed mb-6">
+                        "The community support is incredible. Having courses in Japanese helped me understand complex concepts much faster. 💡"
+                    </p>
+                    <div class="flex space-x-2">
+                        <span class="text-2xl animate-pulse">⭐</span>
+                        <span class="text-2xl animate-pulse" style="animation-delay: 0.1s;">⭐</span>
+                        <span class="text-2xl animate-pulse" style="animation-delay: 0.2s;">⭐</span>
+                        <span class="text-2xl animate-pulse" style="animation-delay: 0.3s;">⭐</span>
+                        <span class="text-2xl animate-pulse" style="animation-delay: 0.4s;">⭐</span>
+                    </div>
+                </div>
+                
+                <div class="tilt-card glass-morphism rounded-3xl p-8 border border-white/20 hover:border-electric-purple/50 transition-all duration-300 md:col-span-2 lg:col-span-1">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-electric-purple to-warm-coral rounded-2xl flex items-center justify-center text-white font-black text-2xl mr-4 neon-glow">
+                            A
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-white text-xl">Amélie Dubois</h4>
+                            <p class="text-sm text-electric-purple font-semibold">Paris, France 🇫🇷</p>
+                        </div>
+                    </div>
+                    <p class="text-white/80 italic text-lg leading-relaxed mb-6">
+                        "Free, high-quality education in French? I couldn't believe it. Now I'm a senior designer at a startup! 🎨"
+                    </p>
+                    <div class="flex space-x-2">
+                        <span class="text-2xl animate-pulse">⭐</span>
+                        <span class="text-2xl animate-pulse" style="animation-delay: 0.1s;">⭐</span>
+                        <span class="text-2xl animate-pulse" style="animation-delay: 0.2s;">⭐</span>
+                        <span class="text-2xl animate-pulse" style="animation-delay: 0.3s;">⭐</span>
+                        <span class="text-2xl animate-pulse" style="animation-delay: 0.4s;">⭐</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community -->
+    <section id="community" class="py-16 sm:py-20 md:py-24 lg:py-32 gradient-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-16 md:mb-20">
+                <h2 class="section-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black text-white mb-4 sm:mb-6 text-glow">
+                    Global <span class="text-neon-green">Community</span>
+                </h2>
+                <p class="section-subtitle text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 font-medium px-4 sm:px-0">
+                    🌍 Connect, share, and grow with designers worldwide
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="space-y-6 sm:space-y-8">
+                        <div class="flex items-start space-x-4 sm:space-x-6">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-gradient-to-br from-aqua-blue to-electric-purple rounded-xl sm:rounded-2xl flex items-center justify-center flex-shrink-0 cube-glow">
+                                <span class="text-white text-lg sm:text-xl md:text-2xl">💬</span>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-white mb-2 sm:mb-3 text-lg sm:text-xl md:text-2xl">Discussion Forums</h3>
+                                <p class="text-gray-300 text-sm sm:text-base md:text-lg">Ask questions, share insights, and learn from experienced designers in your language.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4 sm:space-x-6">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-gradient-to-br from-warm-coral to-cyber-yellow rounded-xl sm:rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <span class="text-white text-lg sm:text-xl md:text-2xl">🎨</span>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-white mb-2 sm:mb-3 text-lg sm:text-xl md:text-2xl">Project Showcase</h3>
+                                <p class="text-gray-300 text-sm sm:text-base md:text-lg">Share your work, get feedback, and discover inspiring projects from fellow students.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4 sm:space-x-6">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-gradient-to-br from-neon-green to-emerald-500 rounded-xl sm:rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <span class="text-white text-lg sm:text-xl md:text-2xl">🌟</span>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-white mb-2 sm:mb-3 text-lg sm:text-xl md:text-2xl">Mentorship Program</h3>
+                                <p class="text-gray-300 text-sm sm:text-base md:text-lg">Connect with industry professionals who can guide your design career journey.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://instagram.com/aqin_5090" target="_blank" rel="noopener noreferrer" class="btn-primary text-white px-6 sm:px-8 md:px-10 lg:px-12 py-3 sm:py-4 md:py-5 rounded-full font-bold text-base sm:text-lg md:text-xl mt-8 sm:mt-10 md:mt-12 w-full sm:w-auto inline-block text-center">
+                        🚀 Join Community
+                    </a>
+                </div>
+                
+                <div class="bg-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl p-6 sm:p-8 md:p-10 border-2 border-slate-600 holographic order-1 lg:order-2">
+                    <div class="space-y-4 sm:space-y-6">
+                        <div class="flex items-center space-x-3 sm:space-x-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl sm:rounded-2xl flex items-center justify-center text-white text-sm sm:text-lg font-bold">S</div>
+                            <div>
+                                <p class="font-bold text-white text-base sm:text-lg">Sarah Chen</p>
+                                <p class="text-xs text-gray-300">2 hours ago</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 text-sm sm:text-base md:text-lg">Just finished the wireframing course! The exercises really helped me understand user flow. Thanks to everyone who gave feedback on my project 🙏</p>
+                        <div class="flex space-x-4 sm:space-x-6 text-xs sm:text-sm text-gray-300">
+                            <span class="flex items-center space-x-1"><span>❤️</span><span>24</span></span>
+                            <span class="flex items-center space-x-1"><span>💬</span><span>8</span></span>
+                            <span class="flex items-center space-x-1"><span>🔄</span><span>3</span></span>
+                        </div>
+                    </div>
+                    
+                    <hr class="border-slate-600 my-6 sm:my-8">
+                    
+                    <div class="space-y-4 sm:space-y-6">
+                        <div class="flex items-center space-x-3 sm:space-x-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-xl sm:rounded-2xl flex items-center justify-center text-white text-sm sm:text-lg font-bold">L</div>
+                            <div>
+                                <p class="font-bold text-white text-base sm:text-lg">Luis Rodriguez</p>
+                                <p class="text-xs text-gray-300">5 hours ago</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 text-sm sm:text-base md:text-lg">Looking for feedback on my mobile app design. It's for a local restaurant finder. Any thoughts on the navigation? 🤔</p>
+                        <div class="bg-slate-700 rounded-xl sm:rounded-2xl p-4 sm:p-6 holographic">
+                            <div class="w-full h-24 sm:h-32 md:h-40 bg-gradient-to-br from-aqua-blue via-electric-purple to-warm-coral rounded-lg sm:rounded-xl opacity-70"></div>
+                        </div>
+                        <div class="flex space-x-4 sm:space-x-6 text-xs sm:text-sm text-gray-300">
+                            <span class="flex items-center space-x-1"><span>❤️</span><span>18</span></span>
+                            <span class="flex items-center space-x-1"><span>💬</span><span>12</span></span>
+                            <span class="flex items-center space-x-1"><span>🔄</span><span>5</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-br from-aqua-blue via-electric-purple to-warm-coral rounded-full shadow-2xl border-2 border-white/20 backdrop-blur-xl opacity-0 invisible transform scale-0 transition-all duration-500 hover:scale-110 hover:shadow-aqua-blue/50 z-50 group neon-glow">
+        <div class="absolute inset-0 bg-gradient-to-br from-aqua-blue via-electric-purple to-warm-coral rounded-full animate-gradient-x opacity-80 group-hover:opacity-100"></div>
+        <div class="relative z-10 flex items-center justify-center h-full">
+            <svg class="w-6 h-6 text-white transform group-hover:-translate-y-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+            </svg>
+        </div>
+        <div class="absolute -inset-1 bg-gradient-to-br from-aqua-blue/30 via-electric-purple/30 to-warm-coral/30 rounded-full blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
+    </button>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 sm:py-16 md:py-20 border-t-2 border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 md:gap-12">
+                <div class="sm:col-span-2 md:col-span-1">
+                    <div class="flex items-center space-x-2 sm:space-x-3 mb-6 sm:mb-8">
+                        <div class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 cube-glow">
+                            <svg viewBox="0 0 40 40" class="w-full h-full">
+                                <polygon points="20,2 35,12 35,28 20,38 5,28 5,12" 
+                                         fill="url(#footerLogoGradient)" stroke="url(#footerLogoStroke)" stroke-width="2"/>
+                                <defs>
+                                    <linearGradient id="footerLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#00AEC7"/>
+                                        <stop offset="50%" style="stop-color:#8B5CF6"/>
+                                        <stop offset="100%" style="stop-color:#FF6B6B"/>
+                                    </linearGradient>
+                                    <linearGradient id="footerLogoStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#00AEC7"/>
+                                        <stop offset="100%" style="stop-color:#8B5CF6"/>
+                                    </linearGradient>
+                                </defs>
+                                <text x="20" y="26" text-anchor="middle" fill="white" font-size="8" font-weight="900" font-family="Inter" class="sm:text-[9px] md:text-[10px]">UX</text>
+                            </svg>
+                        </div>
+                        <span class="text-lg sm:text-xl md:text-2xl font-heading font-black text-glow">UXPLORE</span>
+                    </div>
+                    <p class="text-gray-400 mb-4 sm:mb-6 text-sm sm:text-base md:text-lg">
+                        🚀 Free UI/UX education for everyone, in every language.
+                    </p>
+                    <div class="flex space-x-3 sm:space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-aqua-blue transition-colors text-xl sm:text-2xl">📧</a>
+                        <a href="#" class="text-gray-400 hover:text-electric-purple transition-colors text-xl sm:text-2xl">🐦</a>
+                        <a href="#" class="text-gray-400 hover:text-warm-coral transition-colors text-xl sm:text-2xl">📘</a>
+                        <a href="#" class="text-gray-400 hover:text-neon-green transition-colors text-xl sm:text-2xl">📷</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-heading font-bold mb-6 text-xl text-aqua-blue">Learn</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors font-semibold">All Courses</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors font-semibold">Beginner Path</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors font-semibold">Advanced Topics</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors font-semibold">Certificates</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-heading font-bold mb-6 text-xl text-electric-purple">Community</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors font-semibold">Discussion Forum</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors font-semibold">Project Gallery</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors font-semibold">Mentorship</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors font-semibold">Events</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-heading font-bold mb-6 text-xl text-warm-coral">Contact</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li>
+                            <div class="flex items-center space-x-2 mb-3">
+                                <span class="text-lg">📧</span>
+                                <a href="mailto:aqibm5m488@gmail.com" class="hover:text-aqua-blue transition-colors font-semibold text-sm break-all">aqibm5m488@gmail.com</a>
+                            </div>
+                        </li>
+                        <li><a href="#" class="hover:text-white transition-colors font-semibold">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors font-semibold">Language Toggle</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors font-semibold">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="border-slate-700 my-12">
+            
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-center md:text-left">
+                    <p class="text-gray-400 text-lg mb-2">
+                        © 2024 UXPLORE. Made with ❤️ for designers worldwide.
+                    </p>
+                    <p class="text-sm text-gray-500">
+                        Founded by <span class="text-aqua-blue font-bold">AQIB R. SHAIKH</span> • CEO & Visionary
+                    </p>
+                </div>
+                <div class="flex items-center space-x-8 mt-6 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors font-semibold">Privacy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors font-semibold">Terms</a>
+                    <a href="mailto:aqibm5m488@gmail.com?subject=💡 New Idea for UXPLORE&body=Hi AQIB! I have an amazing idea for UXPLORE:%0D%0A%0D%0A[Please share your idea here]%0D%0A%0D%0AThanks!" class="bg-gradient-to-r from-warm-coral to-cyber-yellow hover:from-cyber-yellow hover:to-warm-coral text-white px-6 py-3 rounded-full font-bold transition-all duration-300 hover:scale-105 inline-block">
+                        💡 Got an idea? Let us know
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced Mobile menu functionality with animations
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', function() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                
+                if (isHidden) {
+                    // Show menu with animation
+                    mobileMenu.classList.remove('hidden');
+                    mobileMenu.style.opacity = '0';
+                    mobileMenu.style.transform = 'translateY(-20px)';
+                    
+                    setTimeout(() => {
+                        mobileMenu.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                        mobileMenu.style.opacity = '1';
+                        mobileMenu.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    // Hide menu with animation
+                    mobileMenu.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                    mobileMenu.style.opacity = '0';
+                    mobileMenu.style.transform = 'translateY(-20px)';
+                    
+                    setTimeout(() => {
+                        mobileMenu.classList.add('hidden');
+                    }, 300);
+                }
+                
+                // Animate hamburger to X with smooth transition
+                const icon = this.querySelector('svg');
+                icon.style.transition = 'transform 0.3s ease';
+                
+                if (isHidden) {
+                    icon.style.transform = 'rotate(90deg)';
+                    setTimeout(() => {
+                        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>';
+                        icon.style.transform = 'rotate(0deg)';
+                    }, 150);
+                } else {
+                    icon.style.transform = 'rotate(-90deg)';
+                    setTimeout(() => {
+                        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+                        icon.style.transform = 'rotate(0deg)';
+                    }, 150);
+                }
+            });
+            
+            // Close mobile menu when clicking on links with stagger animation
+            mobileMenu.querySelectorAll('a').forEach((link, index) => {
+                link.addEventListener('click', () => {
+                    // Stagger animation for menu items
+                    setTimeout(() => {
+                        link.style.transform = 'translateX(-100%)';
+                        link.style.opacity = '0';
+                    }, index * 50);
+                    
+                    setTimeout(() => {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenuBtn.querySelector('svg').innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+                        
+                        // Reset menu items
+                        mobileMenu.querySelectorAll('a').forEach(resetLink => {
+                            resetLink.style.transform = '';
+                            resetLink.style.opacity = '';
+                        });
+                    }, 300);
+                });
+            });
+        }
+        
+        // Custom cursor functionality (desktop only)
+        if (window.innerWidth > 1024) {
+            const cursor = document.querySelector('.custom-cursor');
+            const interactiveElements = document.querySelectorAll('.interactive-element');
+            
+            if (cursor) {
+                // Update cursor position
+                document.addEventListener('mousemove', (e) => {
+                    cursor.style.left = e.clientX - 10 + 'px';
+                    cursor.style.top = e.clientY - 10 + 'px';
+                });
+                
+                // Cursor interactions
+                interactiveElements.forEach(element => {
+                    element.addEventListener('mouseenter', () => {
+                        cursor.style.transform = 'scale(2)';
+                        cursor.style.backgroundColor = '#00AEC7';
+                    });
+                    
+                    element.addEventListener('mouseleave', () => {
+                        cursor.style.transform = 'scale(1)';
+                        cursor.style.background = 'radial-gradient(circle, #00AEC7, #8B5CF6)';
+                    });
+                });
+            }
+        }
+
+        // Enhanced smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Enhanced scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('slide-in')) {
+                    entry.target.classList.add('slide-in');
+                    // Unobserve after animation to improve performance
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation with delay to ensure DOM is ready
+        setTimeout(() => {
+            document.querySelectorAll('.card-hover, h2, h3').forEach(el => {
+                if (el && !el.classList.contains('slide-in')) {
+                    observer.observe(el);
+                }
+            });
+        }, 100);
+
+        // Enhanced interactive course cards
+        document.querySelectorAll('.card-hover').forEach(card => {
+            card.addEventListener('click', function() {
+                const language = this.querySelector('h3')?.textContent;
+                if (language) {
+                    // Add visual feedback
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                        alert(`🚀 Exploring ${language} courses! Get ready for an amazing learning journey!`);
+                    }, 150);
+                }
+            });
+        });
+
+        // Enhanced CTA button interactions
+        document.querySelectorAll('.btn-primary, .btn-secondary').forEach(button => {
+            button.addEventListener('click', function(event) {
+                const action = this.textContent.trim();
+                
+                // Add ripple effect
+                const ripple = document.createElement('span');
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255,255,255,0.3);
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    pointer-events: none;
+                    z-index: 0;
+                `;
+                
+                // Ensure button has relative positioning for ripple
+                if (getComputedStyle(this).position === 'static') {
+                    this.style.position = 'relative';
+                }
+                this.style.overflow = 'hidden';
+                
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = (event.clientX - rect.left - size / 2) + 'px';
+                ripple.style.top = (event.clientY - rect.top - size / 2) + 'px';
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    if (action.includes('Start Learning')) {
+                        alert('🎯 Welcome to UXPLORE! Let\'s begin your incredible design journey! 🎨✨');
+                    } else if (action.includes('Explore Courses')) {
+                        alert('🔍 Exploring our amazing course catalog... Get ready to be inspired! 📚🚀');
+                    } else if (action.includes('Join Community')) {
+                        alert('🌍 Welcome to our vibrant global design community! Let\'s create amazing things together! 🤝💫');
+                    }
+                    if (ripple.parentNode) {
+                        ripple.remove();
+                    }
+                }, 600);
+            });
+        });
+
+        // Language Translation System
+        const translations = {
+            EN: {
+                'about-title': 'About',
+                'about-subtitle': '🚀 Breaking barriers in design education worldwide',
+                'mission-title': 'Our Mission',
+                'mission-text': 'To democratize design education by providing world-class UI/UX courses in every language, ensuring no one is left behind in the digital revolution.',
+                'vision-title': 'Our Vision',
+                'vision-text': 'A world where language is never a barrier to learning design. Where creativity flows freely across cultures and borders.',
+                'values-title': 'Our Values',
+                'values-text': 'Inclusivity, quality, community, and accessibility. We believe great design education should be free and available to everyone.',
+                'stat-students': 'Students',
+                'stat-languages': 'Languages',
+                'stat-courses': 'Courses',
+                'stat-support': 'Support'
+            },
+            ES: {
+                'about-title': 'Acerca de',
+                'about-subtitle': '🚀 Rompiendo barreras en la educación de diseño mundial',
+                'mission-title': 'Nuestra Misión',
+                'mission-text': 'Democratizar la educación en diseño proporcionando cursos de UI/UX de clase mundial en todos los idiomas, asegurando que nadie se quede atrás en la revolución digital.',
+                'vision-title': 'Nuestra Visión',
+                'vision-text': 'Un mundo donde el idioma nunca sea una barrera para aprender diseño. Donde la creatividad fluya libremente a través de culturas y fronteras.',
+                'values-title': 'Nuestros Valores',
+                'values-text': 'Inclusividad, calidad, comunidad y accesibilidad. Creemos que la gran educación en diseño debe ser gratuita y disponible para todos.',
+                'stat-students': 'Estudiantes',
+                'stat-languages': 'Idiomas',
+                'stat-courses': 'Cursos',
+                'stat-support': 'Soporte'
+            },
+            FR: {
+                'about-title': 'À propos',
+                'about-subtitle': '🚀 Briser les barrières dans l\'éducation au design mondial',
+                'mission-title': 'Notre Mission',
+                'mission-text': 'Démocratiser l\'éducation au design en fournissant des cours UI/UX de classe mondiale dans toutes les langues, en veillant à ce que personne ne soit laissé pour compte dans la révolution numérique.',
+                'vision-title': 'Notre Vision',
+                'vision-text': 'Un monde où la langue n\'est jamais un obstacle à l\'apprentissage du design. Où la créativité circule librement à travers les cultures et les frontières.',
+                'values-title': 'Nos Valeurs',
+                'values-text': 'Inclusivité, qualité, communauté et accessibilité. Nous croyons que la grande éducation au design doit être gratuite et disponible pour tous.',
+                'stat-students': 'Étudiants',
+                'stat-languages': 'Langues',
+                'stat-courses': 'Cours',
+                'stat-support': 'Support'
+            },
+            DE: {
+                'about-title': 'Über uns',
+                'about-subtitle': '🚀 Barrieren in der weltweiten Design-Bildung durchbrechen',
+                'mission-title': 'Unsere Mission',
+                'mission-text': 'Design-Bildung zu demokratisieren, indem wir erstklassige UI/UX-Kurse in jeder Sprache anbieten und sicherstellen, dass niemand in der digitalen Revolution zurückgelassen wird.',
+                'vision-title': 'Unsere Vision',
+                'vision-text': 'Eine Welt, in der Sprache niemals eine Barriere für das Erlernen von Design ist. Wo Kreativität frei über Kulturen und Grenzen hinweg fließt.',
+                'values-title': 'Unsere Werte',
+                'values-text': 'Inklusivität, Qualität, Gemeinschaft und Zugänglichkeit. Wir glauben, dass großartige Design-Bildung kostenlos und für alle verfügbar sein sollte.',
+                'stat-students': 'Studenten',
+                'stat-languages': 'Sprachen',
+                'stat-courses': 'Kurse',
+                'stat-support': 'Support'
+            },
+            ZH: {
+                'about-title': '关于我们',
+                'about-subtitle': '🚀 打破全球设计教育的障碍',
+                'mission-title': '我们的使命',
+                'mission-text': '通过提供各种语言的世界级UI/UX课程来民主化设计教育，确保没有人在数字革命中被落下。',
+                'vision-title': '我们的愿景',
+                'vision-text': '一个语言永远不会成为学习设计障碍的世界。创造力在文化和边界之间自由流动。',
+                'values-title': '我们的价值观',
+                'values-text': '包容性、质量、社区和可访问性。我们相信优秀的设计教育应该是免费的，对所有人开放。',
+                'stat-students': '学生',
+                'stat-languages': '语言',
+                'stat-courses': '课程',
+                'stat-support': '支持'
+            }
+        };
+
+        let currentLanguage = 'EN';
+
+        function translatePage(language) {
+            currentLanguage = language;
+            const langData = translations[language] || translations['EN'];
+            
+            // Translate all elements with data-translate attribute
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (langData[key]) {
+                    element.textContent = langData[key];
+                }
+            });
+            
+            // Update both language selectors
+            const desktopSelector = document.getElementById('language-selector');
+            const mobileSelector = document.getElementById('mobile-language-selector');
+            
+            if (desktopSelector) desktopSelector.value = language;
+            if (mobileSelector) mobileSelector.value = language;
+            
+            // Show success message
+            const langNames = {
+                'EN': 'English',
+                'ES': 'Español', 
+                'FR': 'Français',
+                'DE': 'Deutsch',
+                'ZH': '中文'
+            };
+            const langName = langNames[language] || language;
+            
+            // Create a beautiful notification
+            showLanguageNotification(`🌐 Language changed to: ${langName}! ✨`);
+        }
+
+        function showLanguageNotification(message) {
+            // Remove existing notification
+            const existing = document.querySelector('.language-notification');
+            if (existing) existing.remove();
+            
+            // Create new notification
+            const notification = document.createElement('div');
+            notification.className = 'language-notification fixed top-20 right-4 z-50 glass-morphism border border-aqua-blue/50 rounded-2xl p-4 text-white font-semibold shadow-2xl transform translate-x-full transition-all duration-500';
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <div class="w-3 h-3 bg-aqua-blue rounded-full animate-pulse"></div>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Animate out and remove
+            setTimeout(() => {
+                notification.style.transform = 'translateX(full)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 500);
+            }, 3000);
+        }
+
+        // Enhanced language selector functionality
+        function setupLanguageSelector(selector) {
+            if (selector) {
+                selector.addEventListener('change', function() {
+                    const selectedLang = this.value;
+                    translatePage(selectedLang);
+                });
+            }
+        }
+
+        // Setup both language selectors
+        setupLanguageSelector(document.getElementById('language-selector'));
+        setupLanguageSelector(document.getElementById('mobile-language-selector'));
+
+        // Add dynamic CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Parallax effect for floating shapes (throttled for performance)
+        let ticking = false;
+        
+        function updateParallax() {
+            const scrolled = window.pageYOffset;
+            const shapes = document.querySelectorAll('.shape');
+            
+            shapes.forEach((shape, index) => {
+                const speed = 0.2 + (index * 0.05);
+                shape.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+            
+            ticking = false;
+        }
+        
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(updateParallax);
+                ticking = true;
+            }
+        });
+
+        // Add mouse movement parallax effect (desktop only)
+        if (window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                const mouseX = e.clientX / window.innerWidth;
+                const mouseY = e.clientY / window.innerHeight;
+                
+                document.querySelectorAll('.hero-animation').forEach((element, index) => {
+                    const speed = 5 + (index * 2);
+                    const x = (mouseX - 0.5) * speed;
+                    const y = (mouseY - 0.5) * speed;
+                    element.style.transform = `translate(${x}px, ${y}px)`;
+                });
+            });
+        }
+
+        // Enhanced Back to Top Button functionality
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        if (backToTopButton) {
+            // Show/hide button based on scroll position
+            function toggleBackToTopButton() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const windowHeight = window.innerHeight;
+                
+                if (scrollTop > windowHeight * 0.3) {
+                    // Show button with smooth animation
+                    backToTopButton.classList.remove('opacity-0', 'invisible', 'scale-0');
+                    backToTopButton.classList.add('opacity-100', 'visible', 'scale-100');
+                } else {
+                    // Hide button with smooth animation
+                    backToTopButton.classList.add('opacity-0', 'invisible', 'scale-0');
+                    backToTopButton.classList.remove('opacity-100', 'visible', 'scale-100');
+                }
+            }
+            
+            // Throttled scroll listener for better performance
+            let scrollTimeout;
+            window.addEventListener('scroll', () => {
+                if (scrollTimeout) {
+                    clearTimeout(scrollTimeout);
+                }
+                scrollTimeout = setTimeout(toggleBackToTopButton, 10);
+            });
+            
+            // Smooth scroll to top with enhanced animation
+            backToTopButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Add click animation
+                this.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+                
+                // Use native smooth scroll for better performance and reliability
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+                
+                // Show success message
+                setTimeout(() => {
+                    showLanguageNotification('🚀 Back to top! Welcome back to UXPLORE! ✨');
+                }, 800);
+            });
+            
+            // Add hover sound effect simulation (visual feedback)
+            backToTopButton.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 0 30px rgba(0, 174, 199, 0.6), 0 0 60px rgba(139, 92, 246, 0.4)';
+            });
+            
+            backToTopButton.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '';
+            });
+            
+            // Initialize button state
+            toggleBackToTopButton();
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9764588f826fc17e',t:'MTc1NjM4OTc0Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
